@@ -56,7 +56,7 @@ if [ "$sid" = "manage" ]; then
 fi
 
 if [ -n "$con_id" ] && [ "$con_id" != "-" ]; then
-    i3-msg "[con_id=$con_id] focus" >/dev/null 2>&1
+    "$CCS" focus "$con_id" >/dev/null 2>&1
 else
     out=$("$CCS" resume "$sid" --spawn 2>&1) || dunstify "ccs resume" "$out"
 fi
